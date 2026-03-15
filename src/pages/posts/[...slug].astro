@@ -1,0 +1,36 @@
+---
+import Base from '../../layouts/Base.astro';
+import { getCollection, render } from 'astro:content';
+
+export async function getStaticPaths() {
+  const posts = await getCollection('posts');
+  return posts.map(post => ({
+    params: { slug: post.id },
+    props: { post },
+  }));
+}
+
+const { post } = Astro.props;
+const { Content } = await render(post);
+
+const formatted = post.data.date.toLocaleDateString('en-US', {
+  year: 'numeric',
+  month: 'long',
+  day: 'numeric',
+});
+---
+
+<Base title={`${post.data.title} | Oliver Eklund`} description={post.data.description}>
+  <article>
+    <header class="mb-8">
+      <time class="text-xs font-mono text-[var(--color-text-muted)]">{formatted}</time>
+      <h1 class="text-2xl font-bold mt-2">{post.data.title}</h1>
+    </header>
+    <div class="prose prose-invert max-w-none text-[var(--color-text-muted)] leading-relaxed [&_p]:mb-4 [&_a]:text-[var(--color-text)] [&_a]:underline">
+      <Content />
+    </div>
+    <div class="mt-12">
+      <a href="/" class="text-sm font-mono text-[var(--color-text-muted)] hover:text-white">&larr; Back</a>
+    </div>
+  </article>
+</Base>

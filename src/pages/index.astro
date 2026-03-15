@@ -1,0 +1,88 @@
+---
+import Base from '../layouts/Base.astro';
+import TimelineEntry from '../components/TimelineEntry.astro';
+import TechPills from '../components/TechPills.astro';
+
+import { getCollection } from 'astro:content';
+
+const posts = (await getCollection('posts')).sort(
+  (a, b) => b.data.date.getTime() - a.data.date.getTime()
+);
+---
+
+<Base>
+  <script type="application/ld+json" set:html={JSON.stringify({
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Oliver Eklund",
+    "alternateName": "Hans Mans",
+    "url": "https://olivereklund.web.app",
+    "image": "https://olivereklund.web.app/olivereklund.jpg",
+    "email": "oliver@caycollective.com",
+    "jobTitle": "Technical Co-Founder",
+    "description": "Technical Co-Founder based in Stockholm, Sweden. Studied at KTH in Industrial Engineering with a Machine Learning track.",
+    "knowsAbout": ["Python", "TypeScript", "JavaScript", "React", "Google Cloud Platform", "Firebase", "Shopify", "Stripe", "Machine Learning", "AI"],
+    "knowsLanguage": ["Swedish", "English"],
+    "nationality": "Swedish",
+    "alumniOf": {
+      "@type": "CollegeOrUniversity",
+      "name": "KTH Royal Institute of Technology",
+      "url": "https://www.kth.se"
+    },
+    "worksFor": {
+      "@type": "Organization",
+      "name": "Cay Collective",
+      "url": "https://caycollective.com"
+    },
+    "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "Stockholm",
+      "addressCountry": "SE"
+    },
+    "sameAs": [
+      "https://github.com/Mansner",
+      "https://www.youtube.com/@HansMansX",
+      "https://www.instagram.com/hansmansx/",
+      "https://se.linkedin.com/in/oliver-eklund-2719a4123"
+    ]
+  })} />
+  <section class="mb-10">
+    <div class="space-y-8 mb-8">
+      <div class="flex items-center gap-5 group">
+        <img src="/olivereklund.jpg" alt="Oliver Eklund" width="96" height="96" loading="eager" class="w-24 h-24 rounded-full object-cover border border-[var(--color-border)] transition-all duration-300 group-hover:border-[var(--color-text-muted)]" />
+        <div>
+          <h1 class="text-3xl font-semibold">Oliver Eklund</h1>
+          <p class="text-[var(--color-text-muted)] font-mono text-base">by day</p>
+        </div>
+      </div>
+      <div class="flex items-center gap-5 group">
+        <img src="/hansmans.jpg" alt="Hans Mans" width="96" height="96" loading="eager" class="w-24 h-24 rounded-full object-cover border border-[var(--color-border)] transition-all duration-300 group-hover:border-[var(--color-text-muted)]" />
+        <div>
+          <h1 class="text-3xl font-semibold">Hans Mans</h1>
+          <p class="text-[var(--color-text-muted)] font-mono text-base">by night</p>
+        </div>
+      </div>
+    </div>
+    <p class="text-base text-[var(--color-text-muted)] leading-relaxed mb-2">
+      Building things on the internet. This is my timeline of projects, posts, and updates.
+    </p>
+    <p class="text-sm font-mono text-[var(--color-text-muted)] mb-8">
+      <a href="mailto:oliver@caycollective.com" class="hover:text-white">oliver@caycollective.com</a>
+    </p>
+    <TechPills showNonTech={false} />
+  </section>
+
+  <section>
+    <h2 class="text-sm font-mono text-[var(--color-text-muted)] mb-6 uppercase tracking-wider">Timeline</h2>
+    {posts.map(post => (
+      <TimelineEntry
+        title={post.data.title}
+        date={post.data.date}
+        type={post.data.type}
+        description={post.data.description}
+        slug={post.id}
+        link={post.data.link}
+      />
+    ))}
+  </section>
+</Base>

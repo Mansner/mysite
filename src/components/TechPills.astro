@@ -1,0 +1,73 @@
+---
+interface Props {
+  showNonTech?: boolean;
+}
+
+const { showNonTech = true } = Astro.props;
+
+const tech = [
+  { label: 'Python', color: '#3776AB' },
+  { label: 'TypeScript', color: '#3178C6' },
+  { label: 'JavaScript', color: '#F7DF1E', dark: true },
+  { label: 'React', color: '#61DAFB', dark: true },
+  { label: 'GCP', color: '#4285F4' },
+  { label: 'Firebase', color: '#FFCA28', dark: true },
+  { label: 'Claude Code', color: '#D4A574' },
+  { label: 'Codex', color: '#121212' },
+  { label: 'Shopify', color: '#7AB55C' },
+  { label: 'Stripe', color: '#635BFF' },
+];
+
+const nonTech = [
+  { label: 'AI', color: '#6366F1' },
+  { label: 'Entrepreneurship', color: '#E07A2F' },
+  { label: 'Startups', color: '#F59E0B', dark: true },
+  { label: 'Stock Market', color: '#16A34A' },
+  { label: 'Crypto', color: '#F7931A' },
+  { label: 'Biohacking', color: '#2D6A4F' },
+  { label: 'Music Production', color: '#EC4899' },
+  { label: 'Video Editing', color: '#9333EA' },
+  { label: 'Movies', color: '#7B2D8B' },
+  { label: 'Podcasts', color: '#8B5CF6' },
+  { label: 'YouTube', color: '#FF0000' },
+  { label: 'Gaming', color: '#22D3EE', dark: true },
+  { label: 'Cooking', color: '#DC2626' },
+];
+---
+
+<div class="space-y-4">
+  <div>
+    <p class="text-xs font-mono text-[var(--color-text-muted)] mb-2 uppercase tracking-wider">Tech</p>
+    <div class="flex flex-wrap gap-2">
+      {tech.map(t => (
+        <span
+          class:list={[
+            'px-3 py-1 rounded-full text-xs font-mono font-medium',
+            t.dark ? 'text-black' : 'text-white',
+          ]}
+          style={`background-color: ${t.color}`}
+        >
+          {t.label}
+        </span>
+      ))}
+    </div>
+  </div>
+  {showNonTech && (
+    <div>
+      <p class="text-xs font-mono text-[var(--color-text-muted)] mb-2 uppercase tracking-wider">Non-Tech</p>
+      <div class="flex flex-wrap gap-2">
+        {nonTech.map(t => (
+          <span
+            class:list={[
+              'px-3 py-1 rounded-full text-xs font-mono font-medium',
+              t.dark ? 'text-black' : 'text-white',
+            ]}
+            style={`background-color: ${t.color}`}
+          >
+            {t.label}
+          </span>
+        ))}
+      </div>
+    </div>
+  )}
+</div>

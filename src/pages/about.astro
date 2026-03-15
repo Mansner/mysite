@@ -1,0 +1,31 @@
+---
+import Base from '../layouts/Base.astro';
+import TechPills from '../components/TechPills.astro';
+---
+
+<Base title="About | Oliver Eklund" description="About Oliver Eklund, aka Hans Mans.">
+  <h1 class="text-3xl font-semibold tracking-tight mb-8">About</h1>
+
+  <div class="space-y-4 text-[var(--color-text-muted)] leading-relaxed text-lg">
+    <p>
+      Technical Co-Founder based in Stockholm. Studied at KTH in Industrial Engineering with a Machine Learning track. I usually don't know how to build, but I know what to build. AI helps with the rest.
+    </p>
+    <p>
+      If you want to understand what I'm into, look up Elon Musk, Joe Rogan, Ray Dalio, Michael Burry, Andrew Huberman, Lex Fridman, Bryan Johnson, George Hotz, Jeff Kaplan, Peter Steinberger, and Xaryu. That about covers it.
+    </p>
+  </div>
+
+  <div class="mt-12">
+    <TechPills />
+  </div>
+
+  <div class="mt-12">
+    <h2 class="text-xs font-mono text-[var(--color-text-muted)] mb-4 uppercase tracking-wider">Connect</h2>
+    <div class="flex flex-wrap gap-3">
+      <a href="https://github.com/Mansner" target="_blank" rel="noopener" class="text-sm font-mono px-3 py-1.5 rounded-full border border-[var(--color-border)] text-[var(--color-text-muted)] hover:text-white hover:border-[var(--color-text-muted)] transition-all no-underline">GitHub</a>
+      <a href="https://www.youtube.com/@HansMansX" target="_blank" rel="noopener" class="text-sm font-mono px-3 py-1.5 rounded-full border border-[var(--color-border)] text-[var(--color-text-muted)] hover:text-white hover:border-[var(--color-text-muted)] transition-all no-underline">YouTube</a>
+      <a href="https://www.instagram.com/hansmansx/" target="_blank" rel="noopener" class="text-sm font-mono px-3 py-1.5 rounded-full border border-[var(--color-border)] text-[var(--color-text-muted)] hover:text-white hover:border-[var(--color-text-muted)] transition-all no-underline">Instagram</a>
+      <a href="https://se.linkedin.com/in/oliver-eklund-2719a4123" target="_blank" rel="noopener" class="text-sm font-mono px-3 py-1.5 rounded-full border border-[var(--color-border)] text-[var(--color-text-muted)] hover:text-white hover:border-[var(--color-text-muted)] transition-all no-underline">LinkedIn</a>
+    </div>
+  </div>
+</Base>

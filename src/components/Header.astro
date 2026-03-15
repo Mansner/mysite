@@ -1,0 +1,28 @@
+---
+const navLinks = [
+  { href: '/', label: 'Home' },
+  { href: '/about', label: 'About' },
+  { href: '/llms.txt', label: 'llms.txt' },
+  { href: '/llms-full.txt', label: 'llms-full.txt' },
+];
+
+const currentPath = Astro.url.pathname;
+---
+
+<header class="pt-8 pb-4 border-b border-[var(--color-border)] mb-8">
+  <nav aria-label="Main navigation" class="flex items-center gap-6 text-base font-mono">
+    {navLinks.map(link => (
+      <a
+        href={link.href}
+        class:list={[
+          'transition-colors no-underline',
+          currentPath === link.href || (link.href !== '/' && currentPath.startsWith(link.href))
+            ? 'text-white font-bold'
+            : 'text-[var(--color-text-muted)] hover:text-white',
+        ]}
+      >
+        {link.label}
+      </a>
+    ))}
+  </nav>
+</header>
